@@ -1,0 +1,77 @@
+name: Alteryx
+entryKey: obot-alteryx
+shortDescription: Query insights, run workflows, and manage Alteryx One assets with natural language
+description: |
+  Connect the agent to Alteryx One so it can analyze datasets, search your Alteryx assets, build and run Designer workflows, run analytic apps, and manage schedules.
+
+  See Alteryx's [official Alteryx MCP Server documentation](https://help.alteryx.com/agent-studio/en/alteryx-mcp-server.html) for setup instructions, authentication requirements, and current capabilities.
+
+  ## Features
+  - **Insights**: List datasets, measures, and segments; calculate totals, changes, trends, correlations, and goal variance; find outliers
+  - **Assets and datasets**: Search workflows, datasets, and other Alteryx assets; preview dataset rows or create empty datasets
+  - **Designer**: Build and edit workflows tool by tool, validate formulas, inspect data at any anchor, and run workflows
+  - **Apps**: Each of your workflows and analytic apps is exposed as its own tool
+  - **Knowledge and schedules**: Search knowledge sources; create, update, enable, and delete workflow schedules
+
+  ## What you'll need to connect
+
+  An Alteryx One account on a plan that includes the Alteryx MCP Server capability (part of Agent Studio). Sign in with your Alteryx One account when prompted; the server uses OAuth 2.0 with PKCE and dynamic client registration, so no client ID or secret is needed. Tool calls run under your own Alteryx permissions.
+
+  This entry points at the US region (`us1`). Workspaces in other regions use `https://eu1.alteryxcloud.com/mcp/v1` or `https://au1.alteryxcloud.com/mcp/v1`. The server also accepts optional `toolsets` and `readOnly=true` query parameters to limit which tools are exposed.
+
+metadata:
+  categories: Data Analytics, Data Preparation
+icon: https://avatars.githubusercontent.com/u/12972388?v=4
+repoURL: https://help.alteryx.com/agent-studio/en/alteryx-mcp-server.html
+runtime: remote
+remoteConfig:
+  fixedURL: https://us1.alteryxcloud.com/mcp/v1
+
+toolPreview:
+  - name: list_datasets
+    description: 'List the datasets available for insights analysis.'
+  - name: list_measures
+    description: 'List the measures defined on a dataset.'
+  - name: list_segments
+    description: 'List the segments (dimensions) available on a dataset.'
+  - name: calculate_totals
+    description: 'Calculate totals for a measure over a period, optionally filtered by segment.'
+  - name: calculate_change
+    description: 'Calculate how a measure changed between two periods.'
+  - name: calculate_trend
+    description: 'Calculate the trend of a measure over time.'
+  - name: calculate_correlation
+    description: 'Calculate the correlation between two measures.'
+  - name: show_outliers
+    description: 'Find segments whose values are outliers for a measure.'
+  - name: get_dataset_rows
+    description: 'Return rows from an insights dataset.'
+  - name: search_alteryx_assets
+    description: 'Search Alteryx assets such as workflows and datasets by keyword or semantic query.'
+    params:
+      type: 'Asset type to search, for example AYX_WORKFLOW or AYX_DATASET.'
+      keyword_query: 'Keywords to match against asset names and descriptions.'
+      count: 'Number of results to return (1-50, default 10).'
+  - name: preview_dataset
+    description: 'Preview the rows of a dataset.'
+    params:
+      dataset_id: 'ID of the dataset to preview.'
+      limit: 'Maximum number of rows to return.'
+  - name: search_knowledge_sources
+    description: 'Search the knowledge sources connected to your Alteryx One workspace.'
+  - name: get_condensed_workflow
+    description: 'Get a condensed view of a Designer workflow, its tools, and their connections.'
+  - name: create_workflow
+    description: 'Create a new Designer workflow.'
+  - name: add_tool
+    description: 'Add a tool to a Designer workflow.'
+  - name: run_workflow
+    description: 'Run a Designer workflow.'
+  - name: get_data_at_anchor
+    description: 'Inspect the data flowing out of a tool anchor in a workflow.'
+  - name: validate_formula
+    description: 'Validate an Alteryx formula expression.'
+  - name: list_schedules
+    description: 'List workflow schedules.'
+  - name: create_schedule
+    description: 'Create a schedule that runs a workflow.'
