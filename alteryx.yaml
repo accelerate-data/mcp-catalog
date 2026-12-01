@@ -26,7 +26,6 @@ repoURL: https://help.alteryx.com/agent-studio/en/alteryx-mcp-server.html
 runtime: remote
 remoteConfig:
   fixedURL: https://us1.alteryxcloud.com/mcp/v1
-  staticOAuthRequired: true
 
 toolPreview:
   - name: list_datasets
