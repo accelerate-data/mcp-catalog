@@ -18,7 +18,7 @@ description: |
 
 metadata:
   categories: Business, Legal, SaaS & API Integrations
-icon: https://www.docusign.com/apple-touch-icon.png
+icon: https://raw.githubusercontent.com/accelerate-data/mcp-catalog/main/icons/docusign.png
 repoURL: https://developers.docusign.com/platform/mcp-server/
 runtime: remote
 remoteConfig:
